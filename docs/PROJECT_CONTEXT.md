@@ -1,34 +1,45 @@
 # Contexto actual del proyecto
 
-Última actualización: 2026-08-17
+Última actualización: 2026-08-18
 
 ## Estado
 
-Proyecto en fase inicial.
+ITERATION-001 completada.
 
 ## Iteración activa
 
-ITERATION-001: calculadora manual de métricas financieras.
+ITERATION-001: calculadora manual de métricas financieras (finalizada).
 
 ## Objetivo actual
 
-Crear una aplicación Streamlit que permita introducir manualmente:
+Se ha construido una aplicación Streamlit (`app.py`) que permite introducir
+manualmente:
 
 - Precio por acción.
 - Beneficio por acción o EPS.
 - Dividendo anual por acción.
 
-La aplicación calculará:
+La aplicación calcula, mediante `src/quality_value_tool/metrics.py`:
 
-- PER.
-- Rentabilidad por dividendo.
+- PER (`calculate_pe`), con `None` cuando el EPS es igual o inferior a cero.
+- Rentabilidad por dividendo (`calculate_dividend_yield`), permitiendo dividendo
+  cero.
+
+## Resultado de la verificación
+
+- pytest: 10 pruebas superadas (`tests/test_metrics.py`).
+- Ruff: sin avisos.
+- Prueba manual de `app.py` con Streamlit: comportamiento correcto para los
+  casos de los criterios de aceptación (PER ordinario, EPS no significativo,
+  rentabilidad ordinaria, dividendo cero, precio y dividendo inválidos).
 
 ## Decisiones vigentes
 
-- La lógica financiera estará separada de Streamlit.
-- Las fórmulas tendrán pruebas automatizadas.
-- No se utilizarán todavía APIs externas.
-- No se proporcionarán recomendaciones de compra o venta.
+- La lógica financiera está separada de Streamlit (`metrics.py` no depende de
+  Streamlit; `app.py` no contiene fórmulas).
+- Las fórmulas tienen pruebas automatizadas.
+- No se utilizan todavía APIs externas.
+- No se proporcionan recomendaciones de compra o venta.
 
 ## Limitaciones actuales
 
@@ -41,4 +52,4 @@ La aplicación calculará:
 
 ## Próximo paso
 
-Definir las especificaciones de ITERATION-001 y desarrollar el primer prototipo.
+Definir el alcance de la siguiente iteración.
